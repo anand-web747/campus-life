@@ -1,0 +1,683 @@
+``html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI - Telugu Personal Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030813;
+    color: #e8faff;
+    font-family: "Noto Sans Telugu", "Segoe UI", sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 6%;
+    border-bottom: 1px solid #123b53;
+    background: #06101c;
+}
+
+.logo {
+    color: #00d9ff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8dcfe5;
+    margin-top: 6px;
+}
+
+.online {
+    color: #51ffb6;
+    font-size: 12px;
+}
+
+main {
+    width: min(1150px, 94%);
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 25px;
+}
+
+.panel {
+    border: 1px solid #16415c;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #0a1929, #050c17);
+    padding: 25px;
+}
+
+.assistant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 550px;
+}
+
+.orb {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e1ffff 0%, #00cfff 20%, #0062aa 48%, #07142a 75%);
+    box-shadow: 0 0 35px #00bfff99, 0 0 85px #0077ff44;
+    position: relative;
+    margin-bottom: 35px;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+.orb::before,
+.orb::after {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    border: 1px solid #00d9ff88;
+    border-radius: 50%;
+    animation: rotate 9s linear infinite;
+}
+
+.orb::after {
+    inset: -30px;
+    border-style: dashed;
+    animation-duration: 18s;
+    animation-direction: reverse;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #91b9d0;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+#voiceStatus {
+    min-height: 45px;
+    margin-top: 24px;
+    color: #00d9ff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.mic {
+    border: 1px solid #00d9ff;
+    background: #07324d;
+    color: white;
+    border-radius: 30px;
+    padding: 14px 28px;
+    font-size: 16px;
+}
+
+.mic:hover {
+    background: #07577b;
+    box-shadow: 0 0 20px #00d9ff55;
+}
+
+.small {
+    margin-top: 18px;
+    color: #668ba3;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.chat {
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #17384f;
+}
+
+.chatHeader p {
+    color: #83aac0;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.clear {
+    background: transparent;
+    border: 1px solid #31536a;
+    color: #b5e8ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.messages {
+    flex: 1;
+    min-height: 320px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.message {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #123c58;
+    color: #00d9ff;
+    font-weight: bold;
+}
+
+.user .avatar {
+    background: #16443e;
+    color: #72ffd1;
+}
+
+.bubble {
+    max-width: 85%;
+    background: #102438;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user .bubble {
+    background: #123c36;
+}
+
+.inputArea {
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #17384f;
+    padding-top: 15px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    background: #06111e;
+    border: 1px solid #25445c;
+    color: white;
+    padding: 13px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00d9ff;
+}
+
+.send {
+    background: #007ca8;
+    color: white;
+    border: 0;
+    padding: 0 18px;
+    border-radius: 10px;
+}
+
+.quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.quick button {
+    border: 1px solid #23465d;
+    background: #0a1b2a;
+    color: #a6d9ee;
+    padding: 9px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.quick button:hover {
+    border-color: #00d9ff;
+}
+
+footer {
+    text-align: center;
+    color: #57768b;
+    font-size: 12px;
+    padding: 15px;
+}
+
+@media(max-width: 760px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .assistant {
+        min-height: 450px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        J.A.R.V.I.S.
+        <span>తెలుగు పర్సనల్ అసిస్టెంట్</span>
+    </div>
+    <div class="online">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+<section class="panel assistant">
+    <div class="orb" id="orb"></div>
+
+    <h2>నమస్కారం ఆనంద్!</h2>
+
+    <p class="subtitle">
+        నేను మీ JARVIS AI అసిస్టెంట్.<br>
+        తెలుగులో నాతో మాట్లాడండి.
+    </p>
+
+    <div id="voiceStatus">
+        మీ మాట వినడానికి సిద్ధంగా ఉన్నాను.
+    </div>
+
+    <button class="mic" id="micButton">
+        🎙️ మాట్లాడండి
+    </button>
+
+    <p class="small">
+        Microphone access is required.<br>
+        Voice features depend on your browser.
+    </p>
+</section>
+
+<section class="panel chat">
+
+    <div class="chatHeader">
+        <div>
+            <h2>మన సంభాషణ</h2>
+            <p>మీ వ్యక్తిగత AI సహాయకుడు</p>
+        </div>
+        <button class="clear" id="clearButton">Clear</button>
+    </div>
+
+    <div class="messages" id="messages">
+        <div class="message jarvis">
+            <div class="avatar">J</div>
+            <div class="bubble">
+                హాయ్ ఆనంద్! నేను JARVIS.
+                మీకు చదువు, రోజువారీ పనులు, Python,
+                లేదా ఏదైనా ప్రశ్నలో సహాయం చేయగలను.
+                చెప్పండి, ఏం చేయాలి?
+            </div>
+        </div>
+    </div>
+
+    <form class="inputArea" id="chatForm">
+        <input id="userInput"
+               placeholder="తెలుగులో టైప్ చేయండి..."
+               autocomplete="off">
+        <button class="send" type="submit">పంపు ➤</button>
+    </form>
+
+    <div class="quick">
+        <button data-command="నా రోజు ప్లాన్ చేయి">📅 నా రోజు</button>
+        <button data-command="నాకు Python నేర్పించు">💻 Python</button>
+        <button data-command="నన్ను ప్రోత్సహించు">⚡ Motivation</button>
+        <button data-command="నాకు చదువులో సహాయం చేయి">📚 చదువు</button>
+        <button data-command="నాతో తెలుగులో మాట్లాడు">🗣️ తెలుగు</button>
+    </div>
+
+</section>
+</main>
+
+<footer>
+    JARVIS AI · Anand's Personal Assistant · Telugu Edition
+</footer>
+
+<script>
+const messages = document.getElementById("messages");
+const input = document.getElementById("userInput");
+const form = document.getElementById("chatForm");
+const micButton = document.getElementById("micButton");
+const voiceStatus = document.getElementById("voiceStatus");
+
+let recognition = null;
+let listening = false;
+
+// OPTIONAL: Add your own backend endpoint after configuring it.
+// Do not put a secret AI API key in this HTML file.
+const AI_ENDPOINT = "";
+
+function addMessage(text, type) {
+    const row = document.createElement("div");
+    row.className = "message " + type;
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = type === "user" ? "A" : "J";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
+
+    row.append(avatar, bubble);
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent =
+            "వాయిస్ అందుబాటులో లేదు. సమాధానం చదవండి.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "te-IN";
+    utterance.rate = 0.92;
+    utterance.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+    const teluguVoice = voices.find(v =>
+        v.lang.toLowerCase().startsWith("te")
+    );
+
+    if (teluguVoice) {
+        utterance.voice = teluguVoice;
+    }
+
+    utterance.onstart = () => {
+        voiceStatus.textContent = "JARVIS మాట్లాడుతోంది...";
+    };
+
+    utterance.onend = () => {
+        voiceStatus.textContent =
+            "మీ తదుపరి ప్రశ్న కోసం సిద్ధంగా ఉన్నాను.";
+    };
+
+    utterance.onerror = () => {
+        voiceStatus.textContent =
+            "వాయిస్ ప్లే కాలేదు. టెక్స్ట్ చదవండి.";
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function localReply(message) {
+    const t = message.toLowerCase();
+
+    if (
+        t.includes("హాయ్") ||
+        t.includes("హలో") ||
+        t.includes("hello") ||
+        t.includes("hi")
+    ) {
+        return "హాయ్ ఆనంద్! ఎలా ఉన్నారు? ఈరోజు మీకు ఏం సహాయం చేయాలి?";
+    }
+
+    if (
+        t.includes("పేరు") ||
+        t.includes("name")
+    ) {
+        return "నా పేరు JARVIS. నేను మీ తెలుగు పర్సనల్ అసిస్టెంట్!";
+    }
+
+    if (
+        t.includes("రోజు") ||
+        t.includes("ప్లాన్") ||
+        t.includes("schedule")
+    ) {
+        return "ఆనంద్, మీ రోజువారీ ప్లాన్ తయారు చేద్దాం!\n\n1. క్లాసులు, అసైన్‌మెంట్లు పూర్తి చేయండి.\n2. రోజూ కొంత సమయం Python ప్రాక్టీస్ చేయండి.\n3. భోజనం, విశ్రాంతికి సమయం కేటాయించండి.\n4. మీ వీడియోల కోసం ప్రత్యేక సమయం ఉంచండి.\n5. రాత్రి మరుసటి రోజు పనులను ప్లాన్ చేయండి.\n\nమీ క్లాస్ టైమింగ్స్ చెబితే మరింత సరిపోయే షెడ్యూల్ రూపొందిస్తాను.";
+    }
+
+    if (
+        t.includes("python") ||
+        t.includes("పైథాన్")
+    ) {
+        return "చాలా బాగుంది ఆనంద్!\n\nPython నేర్చుకోవడానికి variables, data types, if-else, loops, functions క్రమంగా ప్రాక్టీస్ చేయండి.\n\nఉదాహరణ:\n\nfor i in range(5):\n    print('Hello Anand')\n\nఈ కోడ్ Hello Anand అనే పదాన్ని ఐదు సార్లు ప్రింట్ చేస్తుంది.\n\nఇది ప్రాథమిక డెమో మాత్రమే. మరింత లోతైన వివరణ కోసం AI కనెక్షన్ అవసరం.";
+    }
+
+    if (
+        t.includes("బాధ") ||
+        t.includes("sad") ||
+        t.includes("టెన్షన్") ||
+        t.includes("upset")
+    ) {
+        return "ఆనంద్, మీకు ఏదో బాధగా ఉన్నట్టుంది. మీరు చెప్పాలనుకుంటే ఏం జరిగిందో చెప్పండి. నేను మీ మాట వింటాను, మీకు సాధ్యమైనంత సహాయం చేస్తాను.";
+    }
+
+    if (
+        t.includes("మోటివేషన్") ||
+        t.includes("motivation")
+    ) {
+        return "ఆనంద్, ప్రతి రోజూ పెద్ద పని చేయాల్సిన అవసరం లేదు. ఈరోజు ఒక చిన్న లక్ష్యాన్ని ఎంచుకుని పూర్తి చేయండి. క్రమంగా ముందుకు వెళ్తే మంచి మార్పు వస్తుంది. మీ మీద నమ్మకం ఉంచండి!";
+    }
+
+    if (
+        t.includes("చదువు") ||
+        t.includes("study")
+    ) {
+        return "ఆనంద్, ఏ సబ్జెక్ట్ చదవాలనుకుంటున్నారు? Python, Maths, Physics లేదా మరేదైనా టాపిక్ ఎంచుకోండి. మీకు సులభమైన తెలుగులో వివరించడానికి ప్రయత్నిస్తాను.";
+    }
+
+    if (
+        t.includes("తెలుగు") ||
+        t.includes("telugu")
+    ) {
+        return "తప్పకుండా ఆనంద్! మనం తెలుగులోనే మాట్లాడుకుందాం. మీ ప్రశ్నను తెలుగులో అడగండి.";
+    }
+
+    if (
+        t.includes("సమయం") ||
+        t.includes("time")
+    ) {
+        return "మీ కంప్యూటర్‌లో ప్రస్తుత సమయాన్ని చూడండి. మీ సమయాన్ని సరిగ్గా ప్లాన్ చేసుకోవడానికి నేను సహాయం చేస్తాను.";
+    }
+
+    if (
+        t.includes("ధన్యవాద") ||
+        t.includes("thank")
+    ) {
+        return "మీకు స్వాగతం ఆనంద్! మీకు మరోసారి సహాయం కావాలంటే అడగండి.";
+    }
+
+    return "ఆనంద్, మీ ప్రశ్నకు పూర్తి సమాధానం ఇవ్వడానికి నిజమైన AI కనెక్షన్ అవసరం. ప్రస్తుతం నేను కొన్ని ప్రాథమిక ప్రశ్నలకు మాత్రమే సమాధానం ఇవ్వగలను. AI backend కనెక్ట్ చేసిన తర్వాత మరిన్ని విషయాల గురించి తెలుగులో మాట్లాడగలను.";
+}
+
+async function getReply(message) {
+    if (!AI_ENDPOINT) {
+        return localReply(message);
+    }
+
+    const response = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message })
+    });
+
+    if (!response.ok) {
+        throw new Error("AI request failed");
+    }
+
+    const data = await response.json();
+
+    if (typeof data.reply !== "string") {
+        throw new Error("Invalid AI response");
+    }
+
+    return data.reply;
+}
+
+async function sendMessage(text) {
+    text = text.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    voiceStatus.textContent = "మీ ప్రశ్నకు సమాధానం సిద్ధం చేస్తున్నాను...";
+
+    try {
+        const reply = await getReply(text);
+        addMessage(reply, "jarvis");
+        speak(reply);
+    } catch (error) {
+        console.error(error);
+
+        const reply =
+            "క్షమించండి ఆనంద్, AI కనెక్షన్‌లో సమస్య ఉంది. తర్వాత మళ్లీ ప్రయత్నించండి.";
+
+        addMessage(reply, "jarvis");
+        speak(reply);
+    }
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    sendMessage(input.value);
+});
+
+document.querySelectorAll("[data-command]").forEach(button => {
+    button.addEventListener("click", () => {
+        sendMessage(button.dataset.command);
+    });
+});
+
+document.getElementById("clearButton").addEventListener("click", () => {
+    window.speechSynthesis?.cancel();
+    messages.replaceChildren();
+
+    addMessage(
+        "హాయ్ ఆనంద్! కొత్త సంభాషణ మొదలుపెడదాం. మీకు ఏం సహాయం కావాలి?",
+        "jarvis"
+    );
+
+    voiceStatus.textContent = "మీతో మాట్లాడటానికి సిద్ధంగా ఉన్నాను.";
+});
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "te-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        listening = true;
+        micButton.textContent = "🔴 వింటున్నాను...";
+        voiceStatus.textContent = "ఆనంద్, చెప్పండి. నేను వింటున్నాను...";
+    };
+
+    recognition.onresult = event => {
+        const transcript =
+            event.results[event.results.length - 1][0].transcript;
+
+        sendMessage(transcript);
+    };
+
+    recognition.onerror = event => {
+        if (event.error === "not-allowed") {
+            voiceStatus.textContent = "మైక్రోఫోన్ అనుమతి ఇవ్వండి.";
+        } else {
+            voiceStatus.textContent =
+                "వాయిస్ గుర్తించలేకపోయాను. మళ్లీ ప్రయత్నించండి లేదా టైప్ చేయండి.";
+        }
+    };
+
+    recognition.onend = () => {
+        listening = false;
+        micButton.textContent = "🎙️ మాట్లాడండి";
+    };
+
+    micButton.addEventListener("click", () => {
+        if (listening) {
+            recognition.stop();
+            return;
+        }
+
+        try {
+            window.speechSynthesis?.cancel();
+            recognition.start();
+        } catch (error) {
+            voiceStatus.textContent =
+                "కొద్దిసేపు ఆగి మళ్లీ ప్రయత్నించండి.";
+        }
+    });
+} else {
+    micButton.disabled = true;
+    micButton.textContent = "మైక్ అందుబాటులో లేదు";
+
+    voiceStatus.textContent =
+        "ఈ బ్రౌజర్‌లో వాయిస్ గుర్తింపు లేదు. టైప్ చేసి మాట్లాడండి.";
+}
+</script>
+
+</body>
+</html>
+```
